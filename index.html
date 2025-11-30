@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simulador de Matrices</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <h1>Simulador de Matrices</h1>
+    </div>
+    <p class="subtitle">Calculadora Matricial</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Configuración</h2>
+      <div class="controls">
+        <div class="control">
+          <label for="sizeA">Tamaño matriz A</label>
+          <select id="sizeA">
+            <option value="1x3">1 × 3</option>
+            <option value="3x1">3 × 1</option>
+            <option value="3x2">3 × 2</option>
+            <option value="2x3">2 × 3</option>
+            <option value="3x3" selected>3 × 3</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="sizeB">Tamaño matriz B</label>
+          <select id="sizeB">
+            <option value="1x3">1 × 3</option>
+            <option value="3x1">3 × 1</option>
+            <option value="3x2">3 × 2</option>
+            <option value="2x3">2 × 3</option>
+            <option value="3x3" selected>3 × 3</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="generate" class="btn primary">Generar</button>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="workArea" class="panel export-area">
+      <div class="matrices">
+        <div class="matrix-block">
+          <h3>Matriz A</h3>
+          <div id="matrixA" class="matrix-grid"></div>
+        </div>
+        <div class="operator">×</div>
+        <div class="matrix-block">
+          <h3>Matriz B</h3>
+          <div id="matrixB" class="matrix-grid"></div>
+        </div>
+      </div>
+
+          <button id="calculate" class="btn accent">Multiplicar</button>
+
+      <div class="result">
+        <h3>Resultado</h3>
+        <div id="matrixR" class="matrix-grid result-grid"></div>
+      </div>
+
+      <div class="notes">
+        <p><strong>Nota:</strong> Para multiplicar, las columnas de A deben igualar las filas de B.</p>
+      </div>
+          <button id="exportPDF" class="btn outline">Exportar PDF</button>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Creado por Balnia Miranda.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
