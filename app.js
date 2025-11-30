@@ -75,6 +75,7 @@ const matrixAContainer = document.getElementById("matrixA");
 const matrixBContainer = document.getElementById("matrixB");
 const matrixRContainer = document.getElementById("matrixR");
 
+// Botón Generar
 document.getElementById("generate").addEventListener("click", () => {
   const { rows: rA, cols: cA } = parseSize(sizeASelect.value);
   const { rows: rB, cols: cB } = parseSize(sizeBSelect.value);
@@ -85,16 +86,7 @@ document.getElementById("generate").addEventListener("click", () => {
   setMessage(`Matrices generadas: A (${rA}×${cA}) y B (${rB}×${cB}).`, "ok");
 });
 
-document.getElementById("randomize").addEventListener("click", () => {
-  const { rows: rA, cols: cA } = parseSize(sizeASelect.value);
-  const { rows: rB, cols: cB } = parseSize(sizeBSelect.value);
-
-  createMatrixGrid(matrixAContainer, rA, cA, true);
-  createMatrixGrid(matrixBContainer, rB, cB, true);
-  matrixRContainer.innerHTML = "";
-  setMessage("Matrices aleatorias generadas.", "ok");
-});
-
+// Botón Multiplicar
 document.getElementById("calculate").addEventListener("click", () => {
   try {
     const { rows: rA, cols: cA } = parseSize(sizeASelect.value);
@@ -116,11 +108,12 @@ document.getElementById("calculate").addEventListener("click", () => {
   }
 });
 
+// Botón Exportar PDF
 document.getElementById("exportPDF").addEventListener("click", async () => {
   try {
     setMessage("Generando PDF...", "ok");
     const exportArea = document.querySelector(".export-area");
-    const canvas = await html2canvas(exportArea, { scale: 2, backgroundColor: null });
+    const canvas = await html2canvas(exportArea, { scale: 2, backgroundColor: "#ffffff" });
     const imgData = canvas.toDataURL("image/png");
 
     const { jsPDF } = window.jspdf;
@@ -147,6 +140,7 @@ document.getElementById("exportPDF").addEventListener("click", async () => {
   }
 });
 
+// Inicializar al cargar
 window.addEventListener("DOMContentLoaded", () => {
   const { rows: rA, cols: cA } = parseSize(sizeASelect.value);
   const { rows: rB, cols: cB } = parseSize(sizeBSelect.value);
